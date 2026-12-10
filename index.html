@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fee Silva · Trazendo luz à consciência</title>
+<meta name="description" content="Fee Silva — espiritualidade, fé cristã e transformação pessoal. Deus é o suficiente.">
+<meta name="theme-color" content="#F6F0E6">
+<meta property="og:title" content="Fee Silva">
+<meta property="og:description" content="Trazendo luz à consciência. Deus é o suficiente.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F6F0E6'/%3E%3Cpath d='M16 5c.6 6.4 4.6 10.4 11 11-6.4.6-10.4 4.6-11 11-.6-6.4-4.6-10.4-11-11 6.4-.6 10.4-4.6 11-11z' fill='%23B8945A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --fundo:#F6F0E6;
+    --fundo-claro:#FBF8F2;
+    --cartao:#FFFCF7;
+    --marrom:#5A4232;
+    --marrom-escuro:#3A2A1F;
+    --texto-suave:#86705E;
+    --dourado:#B8945A;
+    --dourado-claro:#E3CFA6;
+    --linha:#E8DCC8;
+    --sombra:0 1px 2px rgba(90,66,50,.05), 0 8px 24px -12px rgba(90,66,50,.18);
+    --sombra-hover:0 2px 4px rgba(90,66,50,.06), 0 16px 32px -14px rgba(140,104,56,.32);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:#F1E8DA}
+  body{
+    min-height:100vh;
+    font-family:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-weight:400;
+    color:var(--marrom);
+    background:
+      radial-gradient(120% 60% at 50% -10%, #FFF8E8 0%, rgba(255,248,232,0) 60%),
+      linear-gradient(180deg, var(--fundo-claro) 0%, var(--fundo) 45%, #F1E8DA 100%);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  /* ---------- Luz e estrelas (decoração) ---------- */
+  .raios{
+    position:fixed; top:-60px; left:50%; transform:translateX(-50%);
+    width:760px; max-width:180vw; height:auto;
+    pointer-events:none; z-index:0; opacity:.55;
+  }
+  .estrela{
+    position:absolute; width:10px; height:10px; color:var(--dourado);
+    pointer-events:none; animation:brilho 5s ease-in-out infinite;
+  }
+  @keyframes brilho{
+    0%,100%{opacity:.15; transform:scale(.7)}
+    50%{opacity:.8; transform:scale(1)}
+  }
+
+  /* ---------- Estrutura ---------- */
+  .pagina{
+    position:relative; z-index:1;
+    max-width:480px; margin:0 auto;
+    padding:64px 22px calc(40px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- Topo ---------- */
+  .topo{position:relative; text-align:center; margin-bottom:48px}
+  .selo{
+    width:44px; height:44px; margin:0 auto 22px; color:var(--dourado);
+    animation:surgir 1.2s ease both;
+  }
+  .nome{
+    font-family:"Cormorant Garamond",Georgia,serif;
+    font-weight:500;
+    font-size:clamp(2.6rem, 11vw, 3.4rem);
+    letter-spacing:.22em;
+    margin-right:-.22em; /* compensa o espaçamento da última letra */
+    color:var(--marrom-escuro);
+    line-height:1;
+    animation:surgir 1.2s .1s ease both;
+  }
+  .divisor{
+    display:flex; align-items:center; justify-content:center; gap:12px;
+    margin:22px auto 20px; color:var(--dourado);
+    animation:surgir 1.2s .2s ease both;
+  }
+  .divisor::before,.divisor::after{
+    content:""; height:1px; width:56px;
+    background:linear-gradient(90deg, transparent, var(--dourado-claro));
+  }
+  .divisor::after{background:linear-gradient(270deg, transparent, var(--dourado-claro))}
+  .divisor svg{width:10px; height:10px}
+  .apresentacao{
+    font-family:"Cormorant Garamond",Georgia,serif;
+    font-size:1.45rem; font-weight:500; font-style:italic;
+    color:var(--marrom); line-height:1.3;
+    animation:surgir 1.2s .3s ease both;
+  }
+  .complemento{
+    margin-top:10px;
+    font-size:.78rem; font-weight:400; letter-spacing:.24em; text-transform:uppercase;
+    color:var(--texto-suave);
+    animation:surgir 1.2s .4s ease both;
+  }
+  .citacao{
+    position:relative;
+    margin:22px auto 0; padding:0 22px 20px;
+    max-width:340px;
+    font-family:"Cormorant Garamond",Georgia,serif;
+    font-style:italic; font-size:1.22rem; line-height:1.45; text-wrap:balance;
+    color:var(--marrom-escuro);
+    border-bottom:1px solid var(--linha);
+    animation:surgir 1.2s .5s ease both;
+  }
+  .citacao::before{
+    content:"“"; display:block; margin-bottom:4px;
+    font-size:2.6rem; line-height:1; color:var(--dourado); font-style:normal;
+  }
+
+  /* ---------- Seções ---------- */
+  .secao{margin-top:30px}
+  .titulo-secao{
+    display:flex; align-items:center; gap:12px;
+    font-size:.7rem; font-weight:500; letter-spacing:.28em; text-transform:uppercase;
+    color:var(--texto-suave); margin:0 4px 14px;
+  }
+  .titulo-secao::after{content:""; flex:1; height:1px; background:var(--linha)}
+
+  /* ---------- Botões ---------- */
+  .links{display:flex; flex-direction:column; gap:12px; list-style:none}
+  .botao{
+    display:flex; align-items:center; gap:16px;
+    padding:16px 18px;
+    min-height:76px;
+    background:var(--cartao);
+    border:1px solid var(--linha);
+    border-radius:20px;
+    color:inherit; text-decoration:none;
+    box-shadow:var(--sombra);
+    transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, border-color .35s ease, background .35s ease;
+    -webkit-tap-highlight-color:transparent;
+    animation:surgir 1s ease both;
+  }
+  .botao:hover{
+    transform:translateY(-2px);
+    border-color:var(--dourado-claro);
+    box-shadow:var(--sombra-hover);
+    background:#FFFDF9;
+  }
+  .botao:active{transform:scale(.985); transition-duration:.12s}
+  .botao:focus-visible{outline:2px solid var(--dourado); outline-offset:3px}
+
+  .icone{
+    flex:0 0 46px; width:46px; height:46px; border-radius:50%;
+    display:grid; place-items:center;
+    background:radial-gradient(circle at 35% 30%, #FFF9EC, #F3E7D2);
+    border:1px solid var(--dourado-claro);
+    color:var(--marrom);
+    transition:color .35s ease, border-color .35s ease;
+  }
+  .icone svg{width:21px; height:21px}
+  .botao:hover .icone{color:var(--dourado); border-color:var(--dourado)}
+
+  .texto{flex:1; min-width:0}
+  .etiqueta{
+    display:block; font-size:.64rem; font-weight:500;
+    letter-spacing:.22em; text-transform:uppercase; color:var(--dourado);
+    margin-bottom:3px;
+  }
+  .titulo{
+    display:block;
+    font-family:"Cormorant Garamond",Georgia,serif;
+    font-size:1.24rem; font-weight:600; line-height:1.2;
+    color:var(--marrom-escuro);
+  }
+  .descricao{
+    display:block; margin-top:3px;
+    font-size:.86rem; font-weight:300; color:var(--texto-suave);
+  }
+  .seta{
+    flex:0 0 auto; width:16px; height:16px; color:var(--dourado-claro);
+    transition:transform .35s ease, color .35s ease;
+  }
+  .botao:hover .seta{transform:translateX(3px); color:var(--dourado)}
+
+
+  /* ---------- Capas de livro ---------- */
+  .capa{
+    position:relative; flex:0 0 52px; width:52px; height:74px;
+    border-radius:5px; overflow:hidden;
+    display:grid; place-items:center;
+    background:radial-gradient(circle at 35% 30%, #FFF9EC, #F3E7D2);
+    border:1px solid var(--dourado-claro);
+    color:var(--marrom);
+    box-shadow:0 6px 14px -8px rgba(58,42,31,.45);
+    transition:transform .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .capa svg{width:20px; height:20px}
+  .capa img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#fff}
+  .botao:hover .capa{transform:rotate(-2deg) scale(1.03)}
+  .botao.livro{padding-top:12px; padding-bottom:12px}
+  .subtitulo-secao{
+    margin:-4px 4px 14px; font-size:.86rem; font-weight:300; color:var(--texto-suave);
+  }
+
+  /* Atraso suave na entrada dos botões */
+  .links li:nth-child(1) .botao{animation-delay:.55s}
+  .links li:nth-child(2) .botao{animation-delay:.62s}
+  .links li:nth-child(3) .botao{animation-delay:.69s}
+  .links li:nth-child(4) .botao{animation-delay:.76s}
+  .links li:nth-child(5) .botao{animation-delay:.83s}
+  .links li:nth-child(n+6) .botao{animation-delay:.9s}
+
+  /* ---------- Rodapé ---------- */
+  .rodape{
+    margin-top:46px; text-align:center;
+    font-size:.72rem; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--texto-suave);
+  }
+  .rodape svg{display:block; width:12px; height:12px; margin:0 auto 12px; color:var(--dourado)}
+
+  @keyframes surgir{
+    from{opacity:0; transform:translateY(10px)}
+    to{opacity:1; transform:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important; transition:none !important}
+  }
+  @media (min-width:600px){
+    .pagina{padding-top:88px}
+  }
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     ÍCONES (não precisa mexer aqui)
+     Ícones disponíveis para usar nos botões:
+     #i-livro  #i-sacola  #i-camera  #i-musica  #i-coracao
+     #i-estrela  #i-play  #i-link  #i-mensagem  #i-presente
+     ========================================================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-brilho" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5c.5 5.6 4.9 10 10.5 10.5-5.6.5-10 4.9-10.5 10.5-.5-5.6-4.9-10-10.5-10.5C7.1 11.5 11.5 7.1 12 1.5z"/></symbol>
+    <symbol id="i-livro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5c-1.8-1.3-4.3-2-7.5-2v13c3.2 0 5.7.7 7.5 2 1.8-1.3 4.3-2 7.5-2v-13c-3.2 0-5.7.7-7.5 2z"/><path d="M12 6.5v13"/></symbol>
+    <symbol id="i-sacola" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></symbol>
+    <symbol id="i-musica" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5v11.2a3.3 3.3 0 1 1-2.2-3.1"/><path d="M14 3.5c.6 2.6 2.4 4.3 5 4.6"/></symbol>
+    <symbol id="i-coracao" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.4-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></symbol>
+    <symbol id="i-estrela" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3c.5 4.6 4.4 8.5 9 9-4.6.5-8.5 4.4-9 9-.5-4.6-4.4-8.5-9-9 4.6-.5 8.5-4.4 9-9z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M10.2 8.8v6.4l5-3.2-5-3.2z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-mensagem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 18.5l1.2-3.6A7.5 7.5 0 1 1 9 18.1l-4.5.4z"/></symbol>
+    <symbol id="i-presente" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3.5 9h17M12 9v11"/><path d="M12 9c-1.5-3.5-5-4-5-1.8C7 8.6 9 9 12 9zm0 0c1.5-3.5 5-4 5-1.8C17 8.6 15 9 12 9z"/></symbol>
+    <symbol id="i-seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
+  </defs>
+</svg>
+
+<!-- Raios de luz suaves no topo -->
+<svg class="raios" viewBox="0 0 760 520" aria-hidden="true">
+  <defs>
+    <linearGradient id="raio" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9D3A4" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#E9D3A4" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#raio)">
+    <path d="M380 0 L372 0 L250 520 L268 520 Z" opacity=".35"/>
+    <path d="M380 0 L376 0 L330 520 L342 520 Z" opacity=".5"/>
+    <path d="M380 0 L384 0 L430 520 L418 520 Z" opacity=".5"/>
+    <path d="M380 0 L388 0 L510 520 L492 520 Z" opacity=".35"/>
+    <path d="M380 0 L370 0 L130 480 L150 490 Z" opacity=".22"/>
+    <path d="M380 0 L390 0 L630 480 L610 490 Z" opacity=".22"/>
+  </g>
+</svg>
+
+<main class="pagina">
+
+  <!-- ===================== TOPO ===================== -->
+  <header class="topo">
+    <!-- estrelinhas -->
+    <svg class="estrela" style="top:-18px;left:12%;animation-delay:0s"><use href="#i-brilho"/></svg>
+    <svg class="estrela" style="top:40px;right:8%;width:7px;height:7px;animation-delay:1.4s"><use href="#i-brilho"/></svg>
+    <svg class="estrela" style="top:150px;left:4%;width:6px;height:6px;animation-delay:2.6s"><use href="#i-brilho"/></svg>
+    <svg class="estrela" style="top:-34px;right:24%;width:6px;height:6px;animation-delay:3.4s"><use href="#i-brilho"/></svg>
+
+    <svg class="selo" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width=".8" opacity=".5"/>
+      <path fill="currentColor" d="M24 9c.7 7.9 7.1 14.3 15 15-7.9.7-14.3 7.1-15 15-.7-7.9-7.1-14.3-15-15 7.9-.7 14.3-7.1 15-15z"/>
+    </svg>
+
+    <h1 class="nome">FEE SILVA</h1>
+
+    <div class="divisor" aria-hidden="true"><svg><use href="#i-brilho"/></svg></div>
+
+    <p class="apresentacao">Trazendo luz à consciência.</p>
+    <p class="complemento">Deus é o suficiente</p>
+  </header>
+
+
+  <!-- =========================================================
+       COMO ADICIONAR UM NOVO BOTÃO
+       1. Copie um bloco inteiro, do <li> até o </li>.
+       2. Cole logo abaixo dele.
+       3. Troque: o link (href="..."), a etiqueta, o título,
+          a descrição e, se quiser, o ícone (ex.: #i-livro).
+       Para criar uma seção nova, copie um bloco <section> inteiro.
+       ========================================================= -->
+
+  <!-- ===================== A PALAVRA ===================== -->
+  <section class="secao" aria-labelledby="s-palavra">
+    <h2 class="titulo-secao" id="s-palavra">A Palavra</h2>
+    <ul class="links">
+
+      <li>
+        <a class="botao livro" href="https://meli.la/26UyJbZ" target="_blank" rel="noopener">
+          <span class="capa"><svg><use href="#i-livro"/></svg><img src="https://http2.mlstatic.com/D_Q_NP_2X_785375-MLB118850955301_102026-V.webp" alt="Capa do livro Bíblia Sagrada NVI" loading="lazy" onerror="this.remove()"></span>
+          <span class="texto">
+            <span class="titulo">Bíblia Sagrada NVI</span>
+            <span class="descricao">A minha indicação de Bíblia.</span>
+          </span>
+          <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg>
+        </a>
+      </li>
+
+    </ul>
+  </section>
+
+  <!-- ===================== INDICAÇÕES DE LEITURA ===================== -->
+  <!-- Para trocar a capa de um livro, troque o endereço dentro de src="..." -->
+  <section class="secao" aria-labelledby="s-livros">
+    <h2 class="titulo-secao" id="s-livros">Minhas indicações aqui</h2>
+    <ul class="links">
+
+      <li>
+        <a class="botao livro" href="https://meli.la/2As1PQb" target="_blank" rel="noopener">
+          <span class="capa"><svg><use href="#i-livro"/></svg><img src="https://http2.mlstatic.com/D_Q_NP_2X_757245-MLA112269809860_062026-V.webp" alt="Capa do livro O Chamado de Jesus" loading="lazy" onerror="this.remove()"></span>
+          <span class="texto">
+            <span class="titulo">O Chamado de Jesus</span>
+            <span class="descricao">Livro devocional diário.</span>
+          </span>
+          <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg>
+        </a>
+      </li>
+
+      <li>
+        <a class="botao livro" href="https://meli.la/2RvkY5h" target="_blank" rel="noopener">
+          <span class="capa"><svg><use href="#i-livro"/></svg><img src="https://http2.mlstatic.com/D_Q_NP_2X_691860-MLB51011652743_082022-V.webp" alt="Capa do livro O Poder do Agora" loading="lazy" onerror="this.remove()"></span>
+          <span class="texto">
+            <span class="titulo">O Poder do Agora</span>
+            <span class="descricao">Livro que mudou minha vida.</span>
+          </span>
+          <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg>
+        </a>
+      </li>
+
+    </ul>
+  </section>
+
+  <!-- ===================== FÍSICA QUÂNTICA · JOE DISPENZA ===================== -->
+  <section class="secao" aria-labelledby="s-quantica">
+    <h2 class="titulo-secao" id="s-quantica">Consciência &amp; física quântica</h2>
+    <p class="subtitulo-secao">Os livros do Dr. Joe Dispenza ensinam a criar a vida dos sonhos através da meditação.</p>
+    <ul class="links">
+
+      <li>
+        <a class="botao livro" href="https://meli.la/1HBA3sm" target="_blank" rel="noopener">
+          <span class="capa"><svg><use href="#i-livro"/></svg><img src="https://http2.mlstatic.com/D_Q_NP_2X_945244-MLU50421276723_062022-V.webp" alt="Capa do livro Como se Tornar Sobrenatural" loading="lazy" onerror="this.remove()"></span>
+          <span class="texto">
+            <span class="titulo">Como se Tornar Sobrenatural</span>
+            <span class="descricao">Meditação para ir além dos seus limites.</span>
+          </span>
+          <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg>
+        </a>
+      </li>
+
+      <li>
+        <a class="botao livro" href="https://meli.la/12Qd2Bf" target="_blank" rel="noopener">
+          <span class="capa"><svg><use href="#i-livro"/></svg><img src="https://http2.mlstatic.com/D_Q_NP_2X_721386-MLU72591478241_102023-V.webp" alt="Capa do livro Quebrando o Hábito de Ser Você Mesmo" loading="lazy" onerror="this.remove()"></span>
+          <span class="texto">
+            <span class="titulo">Quebrando o Hábito de Ser Você Mesmo</span>
+            <span class="descricao">Como mudar padrões e recriar sua realidade.</span>
+          </span>
+          <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg>
+        </a>
+      </li>
+
+      <li>
+        <a class="botao livro" href="https://meli.la/2aandgC" target="_blank" rel="noopener">
+          <span class="capa"><svg><use href="#i-livro"/></svg><img src="https://http2.mlstatic.com/D_Q_NP_2X_981823-MLU50424518663_062022-V.webp" alt="Capa do livro Você é o Placebo" loading="lazy" onerror="this.remove()"></span>
+          <span class="texto">
+            <span class="titulo">Você é o Placebo</span>
+            <span class="descricao">O poder da mente na sua transformação.</span>
+          </span>
+          <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg>
+        </a>
+      </li>
+
+
+      <li>
+        <a class="botao livro" href="https://meli.la/1HPtzSX" target="_blank" rel="noopener">
+          <span class="capa"><svg><use href="#i-livro"/></svg><img src="https://http2.mlstatic.com/D_Q_NP_2X_700355-MLU50264953214_062022-V.webp" alt="Capa do livro Sinais" loading="lazy" onerror="this.remove()"></span>
+          <span class="texto">
+            <span class="titulo">Sinais</span>
+            <span class="descricao">Para quem quer aprender a linguagem secreta do universo.</span>
+          </span>
+          <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ===================== LOJINHA ===================== -->
+  <section class="secao" aria-labelledby="s-loja">
+    <h2 class="titulo-secao" id="s-loja">Lojinha</h2>
+    <ul class="links">
+
+      <li>
+        <a class="botao" href="https://collshp.com/achadosdafee.br/category/4128742?view=storefront" target="_blank" rel="noopener">
+          <span class="icone"><svg><use href="#i-sacola"/></svg></span>
+          <span class="texto">
+            <span class="etiqueta">Shopee</span>
+            <span class="titulo">Minha lojinha na Shopee</span>
+            <span class="descricao">Achadinhos da Fê.</span>
+          </span>
+          <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg>
+        </a>
+      </li>
+
+    </ul>
+  </section>
+
+  <!-- ===================== REDES ===================== -->
+  <section class="secao" aria-labelledby="s-redes">
+    <h2 class="titulo-secao" id="s-redes">Me acompanhe</h2>
+    <ul class="links">
+
+      <li>
+        <a class="botao" href="https://www.instagram.com/feesilva33?lqvp=MTR3OTFiZ2I3NDdtbw==" target="_blank" rel="noopener">
+          <span class="icone"><svg><use href="#i-camera"/></svg></span>
+          <span class="texto">
+            <span class="etiqueta">Rede social</span>
+            <span class="titulo">Instagram</span>
+            <span class="descricao">@feesilva33</span>
+          </span>
+          <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg>
+        </a>
+      </li>
+
+      <li>
+        <a class="botao" href="https://www.tiktok.com/@feesilva33" target="_blank" rel="noopener">
+          <span class="icone"><svg><use href="#i-musica"/></svg></span>
+          <span class="texto">
+            <span class="etiqueta">Rede social</span>
+            <span class="titulo">TikTok</span>
+            <span class="descricao">Mais de 2 mil pessoas por lá.</span>
+          </span>
+          <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg>
+        </a>
+      </li>
+
+    </ul>
+  </section>
+
+  <footer class="rodape">
+    <svg aria-hidden="true"><use href="#i-brilho"/></svg>
+    Fee Silva · Com fé e luz
+  </footer>
+
+</main>
+</body>
+</html>
